@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Eleven systems to study</title>
+<meta name="claude:search" content="A self-study site for software engineers covering eleven real systems, from Netflix chaos experiments to latency numbers. Pick a topic on a metro-style map, guess the answers, read the original sources, write four lines from memory, then check them. Finished topics return for spaced review, and pairs of topics can be compared. A system design study tracker, white with bold red, blue and amber lines.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#f3f4f6);--soft:light-dark(#555,#b3b8c0);--rule:light-dark(#d9d9d9,#343a44);--field:light-dark(#f4f4f4,#1a1f27);--l0:#e0241d;--l1:#0a5cff;--l2:#ffb400;--l3:light-dark(#111,#f3f4f6);--link:light-dark(#0a4fe0,#8db4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+h1,h2,h3{line-height:1.08;font-weight:800;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(23px,3vw,30px);margin-bottom:16px}
+p{margin:0;max-width:66ch}a{color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+header{padding-block:28px 6px}header p{margin-top:10px;color:var(--soft)}
+svg{display:block;width:100%}svg text{font:800 15px Figtree,system-ui,sans-serif;fill:var(--ink)}svg .ln{font-weight:600;font-size:14px;fill:var(--soft)}
+svg a:hover text{text-decoration:underline}svg a:focus-visible{outline-offset:6px}
+section{padding-block:clamp(26px,3.5vw,44px)}
+.now{background:var(--ink);color:var(--bg)}.now .r{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}.now .r+.r{margin-top:26px;padding-top:26px;border-top:1px solid color-mix(in srgb,var(--bg) 35%,transparent)}
+button:disabled{opacity:.5;cursor:default}button.plain{border:0;padding-inline:0;text-decoration:underline;color:var(--link)}button.full{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.two i{display:flex;gap:4px}.two i u{width:18px;height:18px;border-radius:50%;background:var(--c)}.list.two a.t{grid-template-columns:40px minmax(0,1fr) auto}
+.g3{display:grid;gap:20px}.g3 b,.lab b{display:block;font-size:18px}.lab span{color:var(--soft);font-size:16px}h3{font-size:20px;margin:26px 0 10px}.big{font-size:clamp(21px,2.6vw,28px);line-height:1.3;font-weight:600;max-width:40ch}.guess{color:var(--soft);display:block}dd,.guess{overflow-wrap:anywhere}
+.now h2{margin:0 0 6px}.now p{opacity:.85}
+button,.btn{font:600 16px Figtree,system-ui,sans-serif;min-height:46px;padding:10px 20px;border-radius:99px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.now .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.list{list-style:none;margin:0;padding:0}.list li{border-top:1px solid var(--rule)}
+.list a.t{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:13px 0;color:inherit;text-decoration:none}
+.list a.t:hover b{text-decoration:underline}.list span{color:var(--soft)}.dot{width:18px;height:18px;border-radius:50%;background:var(--c)}
+.list div span{display:block}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px 28px;margin-bottom:22px}.four b{display:block;font-size:20px}
+.band{background:var(--c);color:var(--on);padding-block:18px 32px}.band p{margin-top:12px;font-size:18px}.band a{color:inherit}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 56px;align-items:start}
+dl{margin:0}dt{font-weight:800;font-size:18px}dd{margin:2px 0 16px;max-width:64ch}
+.read{list-style:none;padding:0;margin:0}.read li{display:grid;grid-template-columns:44px minmax(0,1fr);border-top:1px solid var(--rule);padding-block:10px}
+.read label{display:grid;place-items:start;min-height:44px;padding-top:3px;cursor:pointer}.read a{font-weight:600}.read span{display:block;color:var(--soft);font-size:16px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--l1);margin:0;flex:none}
+.notes{background:var(--field)}.notes .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin-top:20px}
+.notes label b{display:block;font-size:18px}.notes label span{color:var(--soft);font-size:16px}
+textarea,input[type=number],select{width:100%;font:16px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid light-dark(#8a8a8a,#6d7583);border-radius:8px;padding:10px 12px;margin-top:6px;min-height:46px}
+textarea{min-height:96px;resize:vertical;field-sizing:content}
+.chk{display:flex;gap:12px;align-items:flex-start;margin-block:20px 12px;min-height:44px}.chk input{margin-top:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+details{margin-top:22px;border-top:1px solid var(--rule)}summary{font-weight:600;padding:14px 0;cursor:pointer}
+.b{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 88px;gap:4px 14px;align-items:center;padding-block:5px}.b i{display:block;height:22px;background:var(--c)}.b b{font-variant-numeric:tabular-nums}
+.small{font-size:15px;color:var(--soft);margin-top:10px}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:end;max-width:820px}.calc output{font-weight:800;font-size:34px;line-height:1;display:block}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:8px}.steps b{display:block;font-size:30px;line-height:1.1}
+.ask{padding-left:20px;margin:0}.ask li{margin-bottom:10px;max-width:62ch}
+footer{border-top:1px solid var(--rule);padding-block:22px 40px;color:var(--soft);font-size:15px}
+nav.pn{display:flex;justify-content:space-between;gap:16px;padding-block:20px}nav.pn a{min-height:44px;display:flex;align-items:center;font-weight:600}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr);gap:30px}}
+@media(max-width:600px){.notes .g,.calc{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.b{grid-template-columns:minmax(0,1fr) auto}.b i{grid-column:1/-1;grid-row:2;height:14px}.list a.t{grid-template-columns:20px minmax(0,1fr)}.list.two a.t{grid-template-columns:40px minmax(0,1fr)}.list a.t>span:last-child{grid-column:2}}
+</style></head><body>
+<main id="app"></main>
+<footer><div class="w"><span id="sync" role="status">Loading your notes…</span> Reading times are estimates. Facts come from the linked sources, checked December 2026.</div></footer>
+<script src="topics.js"></script>
+<script>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const LINES=['Reliability','Data and APIs','Staying simple','All lines meet'];
+const F=[['c','The constraint','What limited them: time, scale, money, people?'],['d','The decision','What did they choose to do?'],['t','The trade-off they accepted','What did they give up, knowingly?'],['y','What you’d do differently','In their place, or in your own system.']];
+const by=id=>TOPICS.find(t=>t.id===id),pairBy=id=>PAIRS.find(p=>p.id===id);
+const col=t=>`--c:var(--l${t.line});--on:${['#fff','#fff','#111','var(--bg)'][t.line]}`;
+
+/* Saved state: one record per topic, plus "plan". `dirty` lists the fields not yet stored in the database. */
+const KEY='eleven-systems-v1';
+let S={},dirty={},col$=null,ready=false,timer=0,flushing=false,failed=false;
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x){S=x.S||{};dirty=x.dirty||{}}}catch{}
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,dirty}));return true}catch{return false}};
+const rec=id=>S[id]||{};
+const lines=id=>F.filter(f=>(rec(id)[f[0]]||'').trim()).length;
+const done=id=>lines(id)===4&&!!rec(id).explained;
+/* Reviews fall 7, 30 and 90 days after finishing, counted from the last review done. Grade 0 (almost nothing) repeats in a week. */
+const GAP=[7,23,60];
+const day0=x=>{const d=new Date(x);d.setHours(0,0,0,0);return d};
+const fmt=d=>d.toLocaleDateString('en',{month:'long',day:'numeric'});
+function review(id){
+  const r=rec(id);if(!done(id))return null;
+  let n=0,from=r.doneAt||0/* no finish date (two devices): due now */,gap=GAP[0];
+  for(const e of r.rv||[]){from=e.at;if(e.g===0)gap=GAP[0];else gap=GAP[++n]}
+  if(n>=GAP.length)return {n,due:false};
+  const date=day0(from);date.setDate(date.getDate()+gap);return {n,date,due:date<=new Date()};
+}
+const dueList=()=>TOPICS.filter(t=>review(t.id)?.due);
+const status=id=>{const n=lines(id),x=rec(id),v=review(id);
+  if(v)return v.due?'Review due':v.date?`Finished, review ${fmt(v.date)}`:'Finished, all reviews done';
+  return n===4?'Now explain it to someone':n?`${n} of 4 lines written`:(x.read||[]).length?'Reading':['g0','g1','g2'].some(k=>(x[k]||'').trim())?'Guesses made':'Not started'};
+const ready$=p=>p.of.every(id=>lines(id)===4);
+const pairStatus=p=>rec(p.id).shown?'Compared':ready$(p)?'Ready to compare':'Needs notes on '+p.of.filter(id=>lines(id)<4).map(id=>by(id).stop).join(' and ');
+const say=t=>$('#sync').textContent=t;
+function put(id,o){
+  S[id]={...rec(id),...o};
+  if(by(id)&&done(id)&&!S[id].doneAt){S[id].doneAt=new Date().toISOString();o={...o,doneAt:1}}
+  dirty[id]=dirty[id]||{};for(const k in o)dirty[id][k]=1;
+  const ok=local();if(col$)say('Saving…');else if(ready==='off')say(ok?'Saved in this browser only.':'Not saved: copy your notes before closing.');
+  clearTimeout(timer);timer=setTimeout(flush,700);patch();
+}
+async function flush(){
+  if(!col$||ready!==true||flushing)return;flushing=true;
+  try{for(const id of Object.keys(dirty)){const sent=dirty[id];delete dirty[id];
+    try{await col$.doc(id).set(S[id]);failed=false}catch(e){dirty[id]={...sent,...dirty[id]};throw e}}
+    local();say(Object.keys(dirty).length?'Saving…':'Your notes are saved.');
+  }catch{failed=true;local();say('Couldn’t save online. Your notes are kept in this browser and will be tried again.')}
+  flushing=false;if(Object.keys(dirty).length){clearTimeout(timer);timer=setTimeout(flush,failed?15000:700)}
+}
+async function connect(){
+  let db=null,uid=null;
+  try{db=await window.claude?.use?.('db');const u=db&&await window.claude.use('user');uid=u&&await u.id()}catch{}
+  if(!db||!uid){ready='off';say(local()?'Saved in this browser only.':'Notes can’t be saved here: copy them before closing.');return}
+  col$=db.collection('data/users/'+uid);
+  const slow=setTimeout(()=>say('Can’t reach your saved notes yet. New notes are kept in this browser.'),10000);
+  col$.onSnapshot(q=>{
+    if(q.metadata.fromCache)return;
+    clearTimeout(slow);const N={};
+    q.docs.forEach(d=>N[d.id]={...d.data()});
+    for(const id in dirty){N[id]=N[id]||{};for(const k in dirty[id])N[id][k]=rec(id)[k]??null}
+    if(!flushing){S=N;local();patch()}
+    if(ready!==true){ready=true;say('Your notes are saved.')}
+    if(Object.keys(dirty).length&&!failed)flush();
+  },()=>{clearTimeout(slow);col$=null;ready='off';say('Online saving stopped. Notes are kept in this browser only.')});
+}
+
+/* The map */
+function map(){
+  const s=$('#map');if(!s)return;const W=s.clientWidth;if(!W)return;const wide=W>=640,G=[0,1,2].map(l=>TOPICS.filter(t=>t.line===l)),last=TOPICS.find(t=>t.line===3),cur=rec('plan').current;
+  let H,path,pos,lab,names;
+  if(wide){H=392;const xe=W-106,xb=xe-128,ys=[92,206,320];
+    path=[0,1,2].map(l=>l===1?`M-20 206H${xe}`:`M-20 ${ys[l]}H${xb}L${xb+114} 206H${xe}`);
+    pos=(l,i,n)=>[64+(xb-104)*(i/(n-1)),ys[l]];lab=(x,y)=>`x="${x}" y="${y-28}" text-anchor="middle"`;
+    names=[0,1,2].map(l=>`x="16" y="${ys[l]+40}"`);pos.end=[xe,206]}
+  else{const c=W/3,X=[14,14+c,14+2*c],ye=462;H=520;
+    path=[0,1,2].map(l=>{const dx=Math.abs(X[1]-X[l]);return `M${X[l]} 34V${ye-20-dx}L${X[1]} ${ye-20}V${ye}`});
+    pos=(l,i)=>[X[l],70+i*66];lab=(x,y)=>`x="${x+17}" y="${y+5}" style="font-size:14px"`;names=X.map(x=>`x="${x-10}" y="18"`);pos.end=[X[1],ye]}
+  const st=(t,[x,y],r,L)=>{const d=done(t.id),c=cur===t.id;return `<a href="#${t.id}" aria-label="${esc(t.stop)}: ${esc(t.title)}. ${status(t.id)}${c?'. This week':''}"><rect x="${x-(wide?46:20)}" y="${y-(wide?46:22)}" width="${wide?92:W/3-8}" height="${wide?72:44}" fill="transparent"/>${c?`<circle cx="${x}" cy="${y}" r="${r+(wide?7:6)}" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`:''}<circle cx="${x}" cy="${y}" r="${r}" fill="${d?'var(--ink)':'var(--bg)'}" stroke="var(--ink)" stroke-width="5"/>${d?`<path d="M${x-5} ${y}l4 4 7-8" fill="none" stroke="var(--bg)" stroke-width="3"/>`:''}<text ${L}>${esc(t.stop)}</text></a>`};
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.height=H+'px';
+  const [ex,ey]=pos.end;
+  s.innerHTML=path.map((d,l)=>`<path d="${d}" fill="none" stroke="var(--l${l})" stroke-width="${wide?20:13}" stroke-linejoin="round"/>`).join('')+names.map((n,l)=>`<text class="ln" ${n}>${LINES[l]}</text>`).join('')
+    +G.map((g,l)=>g.map((t,i)=>{const p=pos(l,i,g.length);return st(t,p,wide?13:8,lab(...p))}).join('')).join('')
+    +st(last,pos.end,wide?20:16,wide?`x="${ex-30}" y="${ey+50}"`:`x="${ex}" y="${ey+42}" text-anchor="middle"`);
+}
+const ro=new ResizeObserver(map);
+
+/* Views */
+function weekHTML(){const d=dueList();return (d.length?`<div class="r"><div><h2>Review from memory: ${esc(d[0].stop)}</h2><p>${d.length>1?`${d.length-1} more waiting after this one.`:'A few minutes, without looking anything up.'}</p></div><a class="btn" href="#review-${d[0].id}">Start review</a></div>`:'')+`<div class="r">${thisWeek()}</div>`}
+function thisWeek(){
+  const p=rec('plan'),t=by(p.current),n=TOPICS.filter(x=>done(x.id)).length;
+  if(!t){const s=by('stripe');return n===TOPICS.length?`<div><h2>All eleven finished</h2><p>Reread your notes, and see which decisions you’d now make differently.</p></div>`:`<div><h2>Pick one for this week</h2><p>Not sure? ${n?'Take the next stop on any line.':'Start with Stripe: about 43 minutes of reading, and you can use it at work straight away.'}</p></div>${n||done(s.id)?'':`<a class="btn" href="#stripe">Open Stripe</a>`}`}
+  const day=Math.floor((new Date().setHours(0,0,0,0)-new Date(p.started).setHours(0,0,0,0))/864e5)+1;
+  return `<div><h2>This week: ${esc(t.stop)}</h2><p>${done(t.id)?'Finished. Pick the next stop.':`${status(t.id)}. ${day>7?`Day ${day}, so finish it or drop it.`:`Day ${day} of 7.`}`}</p></div><a class="btn" href="#${t.id}">${done(t.id)?'See your notes':'Continue'}</a>`}
+function home(){V={kind:'home'};
+  document.title='Eleven systems to study';
+  $('#app').innerHTML=`<header class="w"><h1>Eleven systems to study</h1><p>One stop a week. Guess how a real team decided, read what happened, then write four lines from memory.</p></header>
+  <div class="w"><svg id="map" role="group" aria-label="Map of the eleven topics"></svg></div>
+  <div class="now"><section class="w" id="week"></section></div>
+  <section class="w"><h2>How each stop works</h2><div class="four"><div><b>Guess</b>Answer three questions before you read. Being wrong is fine.</div><div><b>Read</b>Under an hour of core sources. The rest is extra.</div><div><b>Write four lines</b>The constraint, the decision, the trade-off, and what you’d do differently.</div><div><b>Check and explain</b>See the key points, then explain the trade-off to another engineer.</div></div><p>Finished stops come back after about 1 week, 1 month and 3 months, so you remember them.</p></section>
+  <section class="w" style="padding-top:0"><h2>All topics</h2><ul class="list">${TOPICS.map(t=>`<li><a class="t" href="#${t.id}" style="${col(t)}"><i class="dot"></i><div><b>${esc(t.stop)}</b><span>${esc(t.title)}</span></div><span data-st="${t.id}"></span></a></li>`).join('')}</ul></section>
+  <section class="w" style="padding-top:0"><h2>Compare two stops</h2><p style="margin-bottom:16px">Once you have notes on both, look for the idea they share. It’s what you’ll carry to a new problem.</p><ul class="list two">${PAIRS.map(p=>`<li><a class="t" href="#${p.id}"><i>${p.of.map(id=>`<u style="${col(by(id))}"></u>`).join('')}</i><div><b>${p.of.map(id=>esc(by(id).stop)).join(' and ')}</b><span>${esc(p.about)}</span></div><span data-ps="${p.id}"></span></a></li>`).join('')}</ul>
+  <div class="row" style="margin-top:22px"><button id="copyall">Copy all my notes</button><span id="copied" role="status"></span></div></section>`;
+  $('#copyall').onclick=()=>copy([...TOPICS.filter(t=>lines(t.id)).map(md),...PAIRS.filter(p=>(rec(p.id).s||'').trim()).map(p=>`## ${p.of.map(id=>by(id).stop).join(' and ')}\n- What they share: ${rec(p.id).s.trim()}`)].join('\n\n')||'No notes yet.');
+  ro.disconnect();ro.observe($('#map'));patch();
+}
+const md=t=>`## ${t.stop}: ${t.title}\n`+F.map(f=>`- ${f[1]}: ${(rec(t.id)[f[0]]||'').trim()||'(not written)'}`).join('\n');
+async function copy(s){try{await navigator.clipboard.writeText(s);$('#copied').textContent='Copied.'}catch{$('#copied').textContent='Copying was blocked. Select the text by hand.'}}
+function bars(b){const v=x=>b.log?Math.log10(x)+1:x,m=Math.max(...b.rows.map(r=>v(r[1])));
+  return `<section class="w"><h2>${esc(b.title)}</h2>${b.rows.map(r=>`<div class="b"><span>${esc(r[0])}</span><i style="width:${(100*v(r[1])/m).toFixed(1)}%"></i><b>${esc(r[2])}</b></div>`).join('')}<p class="small">${esc(b.note)}</p></section>`}
+const dl=(a,f)=>`<dl>${a.map(f).join('')}</dl>`;
+const band=(h,p,x='')=>`<div class="band"><div class="w"><a class="back" href="#">Back to the map</a><h1>${esc(h)}</h1><p>${esc(p)}</p>${x}</div></div>`;
+const mine=id=>dl(F,f=>`<dt>${f[1]}</dt><dd data-n="${id}:${f[0]}"></dd>`);
+const readList=(a,k)=>`<ul class="read">${a.map((r,j)=>`<li><label><input type="checkbox" id="${k}${j}" data-u="${esc(r[1])}" aria-label="Read: ${esc(r[0])}"></label><div><a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[0])}</a><span>${esc(r[3])}${r[2]?` ${r[2]} min.`:''}</span></div></li>`).join('')}</ul>`;
+let V={};
+function bind(id){$$('textarea[data-k]').forEach(e=>e.oninput=()=>put(id,{[e.dataset.k]:e.value}))}
+function topic(t){
+  document.title=t.stop+' · Eleven systems to study';ro.disconnect();V={kind:'topic',t};
+  const i=TOPICS.indexOf(t),pv=TOPICS[i-1],nx=TOPICS[i+1],core=t.read.filter(r=>!r[4]),extra=t.read.filter(r=>r[4]),mins=core.reduce((a,r)=>a+(r[2]||0),0);
+  $('#app').innerHTML=`<div style="${col(t)}">${band(t.title,t.focus,`<div class="row" style="margin-top:20px"><button id="pick"></button><span>${esc(t.stop)} · ${LINES[t.line]}</span></div>`)}
+  <section class="w cols"><div><h2>Guess before you read</h2><p style="margin-bottom:18px">A line each is enough. You’ll see how close you were at the end.</p><div class="g3">${t.guess.map((g,j)=>`<label for="g${j}"><b>${esc(g[0])}</b><textarea id="g${j}" data-k="g${j}" style="min-height:72px"></textarea></label>`).join('')}</div></div>
+  <div><h2>Read, about ${mins} minutes</h2>${readList(core,'r')}${extra.length?`<h3>Extra, if you want more</h3>${readList(extra,'x')}`:''}</div></section>
+  <div class="notes"><section class="w"><h2>Write your four lines from memory</h2><p id="st"></p><div class="g">${F.map(f=>`<label for="n-${f[0]}"><b>${f[1]}</b><span>${f[2]}</span><textarea id="n-${f[0]}" data-k="${f[0]}"></textarea></label>`).join('')}</div>
+  <div class="row" style="margin-top:20px"><button class="full" id="check">Check my answers</button><button id="cp">Copy these notes</button><button class="plain" id="skip">Show answers without writing</button><span id="copied" role="status"></span></div></section></div>
+  <div id="ans" hidden><section class="w cols"><div><h2>How close were your guesses?</h2>${dl(t.guess,(g,j)=>`<dt>${esc(g[0])}</dt><dd><span class="guess" data-g="g${j}"></span>${esc(g[1])}</dd>`)}<h2 style="margin-top:32px">One possible answer</h2>${dl(t.model,(m,j)=>`<dt>${F[j][1]}</dt><dd>${esc(m)}</dd>`)}</div><div><h2>Key points</h2>${dl(t.know,k=>`<dt>${esc(k[0])}</dt><dd>${esc(k[1])}</dd>`)}</div></section>
+  ${t.calc?`<section class="w"><h2>How much failure does your target allow?</h2><div class="calc"><label for="slo">Target<select id="slo">${[99,99.5,99.9,99.95,99.99,99.999].map(x=>`<option value="${x}"${x===99.9?' selected':''}>${x}%</option>`).join('')}</select></label><label for="rq">Requests in 28 days<input id="rq" type="number" min="0" value="1000000"></label><div><output id="o1"></output>failed requests, or <b id="o2"></b> fully down</div></div></section>`:''}
+  ${t.bars?bars(t.bars):''}
+  ${t.steps?`<section class="w"><h2>What each jump in traffic makes you optimise</h2><div class="steps">${t.steps.map(s=>`<div><b>${s[0]}</b>${esc(s[1])}</div>`).join('')}</div><p class="small">A rule of thumb that ties this map together, not a table from Dean’s slides. Your own measurements decide.</p></section>`:''}</div>
+  <section class="w"><h2>Explain it to another engineer</h2><p style="margin-bottom:14px">Start with the trade-off. These questions are good ones to discuss.</p><ul class="ask">${t.ask.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>
+  <label class="chk"><input type="checkbox" id="exp"><span>I explained the trade-off to another engineer</span></label><p id="nr" role="status"></p></section>
+  <nav class="w pn">${pv?`<a href="#${pv.id}">Previous: ${esc(pv.stop)}</a>`:'<span></span>'}${nx?`<a href="#${nx.id}">Next: ${esc(nx.stop)}</a>`:''}</nav></div>`;
+  $('#pick').onclick=()=>put('plan',rec('plan').current===t.id?{current:null,started:null}:{current:t.id,started:new Date().toISOString()});
+  $$('.read input').forEach(e=>e.onchange=()=>put(t.id,{read:$$('.read input').filter(x=>x.checked).map(x=>x.dataset.u)}));
+  bind(t.id);
+  $('#exp').onchange=e=>put(t.id,{explained:e.target.checked});
+  $('#check').onclick=$('#skip').onclick=()=>{put(t.id,{open:true});$('#ans').scrollIntoView()};
+  $('#cp').onclick=()=>copy(md(t));
+  if(t.calc){const f=()=>{const b=1-$('#slo').value/100,m=b*28*1440;$('#o1').textContent=Math.round(Math.max(0,+$('#rq').value||0)*b).toLocaleString('en');$('#o2').textContent=m>=90?(m/60).toFixed(1)+' hours':m>=1?m.toFixed(1)+' minutes':Math.round(m*60)+' seconds'};$('#slo').onchange=$('#rq').oninput=f;f()}
+  patch();
+}
+function reviewPage(t){
+  document.title='Review: '+t.stop;ro.disconnect();const v=review(t.id);V={kind:'review',t,key:!!v?.due};
+  if(!v?.due){const d=dueList()[0];
+    $('#app').innerHTML=`<div style="${col(t)}">${band('Review: '+t.stop,!v?'Finish this stop first. Its first review comes about a week later.':v.date?`Nothing to do yet. The next review is on ${fmt(v.date)}.`:'All three reviews are done.')}<section class="w row">${d?`<a class="btn" href="#review-${d.id}">Review ${esc(d.stop)} next</a>`:''}<a class="btn" href="#${t.id}">Open ${esc(t.stop)}</a></section></div>`;return}
+  $('#app').innerHTML=`<div style="${col(t)}">${band('Review: '+t.title,`Don’t look anything up. Review ${v.n+1} of 3.`)}
+  <section class="w"><label class="lab" for="rd"><b>What did ${esc(t.stop)} decide, why, and what trade-off did they accept?</b><span>Write whatever comes back. Struggling a little is the useful part.</span><textarea id="rd" data-k="rd" style="min-height:150px"></textarea></label>
+  <div class="row" style="margin-top:18px"><button class="full" id="cmp">Compare with my notes</button><button class="plain" id="none">Nothing comes back</button></div></section>
+  <div id="old" hidden><div class="notes"><section class="w cols"><div><h2>What you wrote then</h2>${mine(t.id)}</div><div><h2>One possible answer</h2>${dl(t.model,(m,j)=>`<dt>${F[j][1]}</dt><dd>${esc(m)}</dd>`)}</div></section></div>
+  <section class="w"><h2>How much came back?</h2><div class="row"><button data-gr="2">Most of it</button><button data-gr="1">Some of it</button><button data-gr="0">Almost nothing</button></div><p class="small">“Almost nothing” brings it back in a week.</p></section></div></div>`;
+  bind(t.id);const show=()=>{$('#old').hidden=false;$('#rd').readOnly=true;$('#cmp').disabled=true;$('#none').hidden=true;$('#old').scrollIntoView()};
+  $('#cmp').onclick=$('#none').onclick=show;
+  $$('[data-gr]').forEach(b=>b.onclick=()=>{put(t.id,{rv:[...(rec(t.id).rv||[]),{at:new Date().toISOString(),g:+b.dataset.gr,t:rec(t.id).rd||''}],rd:''});scrollTo(0,0)});
+  patch();
+}
+function pairPage(p){
+  const [a,b]=p.of.map(by),ok=ready$(p);document.title=`${a.stop} and ${b.stop}`;ro.disconnect();V={kind:'pair',p,key:ok};
+  const need=p.of.filter(id=>lines(id)<4).map(by);
+  $('#app').innerHTML=`<div style="--c:var(--ink);--on:var(--bg)">${band(`${a.stop} and ${b.stop}`,ok?'Two teams, two problems. Look for the idea underneath both.':`Write your four lines on ${need.map(t=>t.stop).join(' and ')} first. The comparison uses your own notes.`)}
+  ${ok?`<section class="w cols">${[a,b].map(t=>`<div><h2>${esc(t.stop)}</h2>${mine(t.id)}</div>`).join('')}</section>
+  <div class="notes"><section class="w"><label class="lab" for="ps"><b>What do these two decisions have in common?</b><span>Look past the companies and the tools. Which rule would explain both?</span><textarea id="ps" data-k="s"></textarea></label><div class="row" style="margin-top:18px"><button class="full" id="pr">Show the shared idea</button></div></section></div>
+  <section class="w" id="prin" hidden><h2>The shared idea</h2><p class="big">${esc(p.principle)}</p><h3>Where they differ</h3><p>${esc(p.differ)}</p></section>`
+  :`<section class="w row">${need.map(t=>`<a class="btn" href="#${t.id}">Open ${esc(t.stop)}</a>`).join('')}</section>`}</div>`;
+  if(ok){bind(p.id);$('#pr').onclick=()=>{put(p.id,{shown:true});$('#prin').scrollIntoView()}}
+  patch();
+}
+/* Refresh saved values in place, without touching the field being typed in */
+function patch(){
+  if(V.kind==='home'){$('#week').innerHTML=weekHTML();$$('[data-st]').forEach(e=>e.textContent=status(e.dataset.st));$$('[data-ps]').forEach(e=>e.textContent=pairStatus(pairBy(e.dataset.ps)));map();return}
+  if(V.kind==='review'&&V.key!==!!(review(V.t.id)?.due))return reviewPage(V.t);
+  if(V.kind==='pair'&&V.key!==ready$(V.p))return pairPage(V.p);
+  const id=V.kind==='pair'?V.p.id:V.t?.id,r=rec(id);if(!id)return;
+  $$('textarea[data-k]').forEach(e=>{const v=r[e.dataset.k]||'';if(e!==document.activeElement&&e.value!==v)e.value=v});
+  $$('[data-n]').forEach(e=>{const [i,k]=e.dataset.n.split(':');e.textContent=(rec(i)[k]||'').trim()||'(not written)'});
+  if(V.kind==='review'){if($('#cmp')&&$('#old').hidden)$('#cmp').disabled=!(r.rd||'').trim();return}
+  if(V.kind==='pair'){if($('#pr')){$('#pr').disabled=!(r.s||'').trim();$('#pr').hidden=!!r.shown;$('#prin').hidden=!r.shown}return}
+  const n=lines(id),v=review(id);
+  $$('.read input').forEach(e=>e.checked=(r.read||[]).includes(e.dataset.u));$('#exp').checked=!!r.explained;
+  $('#ans').hidden=!r.open;$('#check').hidden=$('#skip').hidden=!!r.open;$('#check').disabled=n<4;
+  $$('[data-g]').forEach(e=>{const g=(r[e.dataset.g]||'').trim();e.textContent=g?'You guessed: '+g:'';e.hidden=!g});
+  $('#st').textContent=n<4?'Close the articles first. The key points appear once all four are written.':status(id)+'.';
+  $('#nr').textContent=!v?(n<4?'This stop is finished when your four lines are written and you’ve explained it.':'Tick this to finish the stop. If you can’t explain it, you skimmed it.'):v.due?'Finished. A review is due now, on the map page.':v.date?`Finished. This stop comes back for review on ${fmt(v.date)}.`:'Finished, with all three reviews done.';
+  $('#pick').textContent=rec('plan').current===id?'This week’s topic (undo)':'Make this my topic this week';
+}
+function route(){const h=location.hash.slice(1),t=by(h),p=pairBy(h),v=h.startsWith('review-')&&by(h.slice(7));t?topic(t):p?pairPage(p):v?reviewPage(v):home();scrollTo(0,0)}
+addEventListener('hashchange',route);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,dirty}));
+const start=d=>{if(d?.S&&!Object.keys(S).length){S=d.S;dirty=d.dirty||{}}route();connect()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}</script>
+</body></html>
